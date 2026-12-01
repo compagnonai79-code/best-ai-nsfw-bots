@@ -745,13 +745,14 @@ for (const s0 of SH) pages.push({ file: "shorts/" + s0.slug + ".html", langs: ["
   const castHtml = cast.map(c => c.p
     ? `<li><a href="../model/${e(c.id)}.html"><strong>${e(c.name)}</strong></a>${c.p.age ? ` (${e(String(c.p.age))})` : ""} — ${e(X.bioOf(c.p).slice(0, 160))}</li>`
     : `<li><strong>${e(c.name)}</strong> — ${X.ctaLink({url: "https://candy.ai/ai-girlfriend/" + c.id + "?via=ic3p7r"}, "chat on Candy AI →", "inl-aff")}</li>`).join("");
-  const title = `${s.title} (Candy Shorts): ${epsTxt(s.costs.length)}, Cast & Where to Watch`;
+  const full = cast.map(c => (c.p && c.p.name) || c.name), whoT = full.length > 3 ? full.slice(0, 3).join(", ") + " & more" : full.length > 1 ? full.slice(0, -1).join(", ") + " & " + full[full.length - 1] : full[0];
+  const title = names.length ? `${s.title} with ${whoT} (Candy Shorts): ${epsTxt(s.costs.length)} & Where to Watch` : `${s.title} (Candy Shorts): ${epsTxt(s.costs.length)}, Cast & Where to Watch`;
   return { page:"review", nav:"platforms", title, altLangs:["en"], lastmod: SHORTS.checked, image: s.poster ? shortImg(s.poster, 600) : "",
     desc: `${s.title} on Candy Shorts: ${epsTxt(s.costs.length)}${names.length ? " with " + who : ""}. Story, episode list, which episodes are free, what it costs to watch in full and where to watch.`.slice(0, 300), body: `
   <nav class="crumb"><a href="../platform/candy.html">Candy AI</a> › <a href="index.html">Candy Shorts</a> › <span>${e(s.title)}</span></nav>
   <article class="avis guide short-page">
     <div class="sh-top">${s.poster ? `<div class="sh-poster"><img src="${e(shortImg(s.poster, 400))}" srcset="${e(shortImg(s.poster, 400))} 400w, ${e(shortImg(s.poster, 600))} 600w" sizes="(max-width: 640px) 60vw, 300px" alt="${e(s.title)} – Candy Shorts" loading="lazy" onerror="this.remove()"></div>` : ""}
-    <div class="avis-head"><h1>${e(s.title)}</h1>
+    <div class="avis-head"><h1>${e(s.title)}${names.length ? ` <span class="h1-cast">with ${e(whoT)}</span>` : ""}</h1>
       <p class="tp-by">Candy Shorts series · ${e(epsTxt(s.costs.length))}${names.length ? " · with " + e(who) : ""}</p>
       <p class="avis-intro">${e(s.desc)}</p>
       <p class="sh-src">${s.tr ? "Synopsis translated by us from Candy's official description (French page)." : "Official synopsis from Candy Shorts."} Checked on ${e(fmtDate(SHORTS.checked, "en"))}.</p>
