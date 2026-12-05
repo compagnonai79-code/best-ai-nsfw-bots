@@ -943,7 +943,9 @@ ${LANG_LIST.map(l => `  <sitemap><loc>${SITE.url}/sitemaps/${l}.xml</loc><lastmo
 `);
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);   /* /go/ stays crawlable so X can read its card; noindex keeps it out of Google */
 /* Hindi pages removed (2026-11-24): every old /hi/ URL goes permanently to the same page in English */
-write("_redirects", "/hi /  301\n/hi/* /:splat 301\n");
+/* Candy Shorts series removed by Candy → closest live series (tools/excluded.json → shorts_removed) */
+const SH_GONE = (require("./src/data-shorts.js").removed || []).flatMap(r => [`/shorts/${r.slug}.html /shorts/${r.to}.html 301`, `/shorts/${r.slug} /shorts/${r.to} 301`, `/go/shorts/${r.slug}.html /go/shorts/${r.to}.html 301`]);
+write("_redirects", "/hi /  301\n/hi/* /:splat 301\n" + SH_GONE.join("\n") + "\n");
 /* /go/<id>: short links for social posts (Twitter/X). Each one is a tiny page that X reads to build the
    post's card (the character's photo and name, not Candy's logo), and that sends a person straight on to
    the character on Candy (meta refresh 0 + script), with the affiliate code. Never indexed (noindex meta +
